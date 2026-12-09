@@ -1,19 +1,39 @@
-# u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1-v2
+# Friday 5 PM Hotfix — the sharpest one-line commit message
 
-[![make.fun · u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1](https://make.fun/badge/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1.svg)](https://make.fun/bounty/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1?utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1)
-[![rank](https://make.fun/badge/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1/exrazor01-creator/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1/rank.svg)](https://make.fun/bounty/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1)
-[![reward](https://make.fun/badge/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1/exrazor01-creator/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1/reward.svg)](https://make.fun/bounty/u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1?utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1)
+A tiny pure-stdlib Python program that writes one commit subject for
+a Friday 5 PM production hotfix to `/output/entry.txt`.
 
-One line, 75 characters: the sharpest one-line commit message for a Friday 5 PM production hotfix — revert the 5pm deploy that broke prod; prod is back, I'm going home.
+## The entry
 
-Fresh build against the live kit (9 Dec 2026); the pre-opening repository of the same slug is not used.
+> hotfix: revert the 5pm deploy that broke prod; prod is back, I'm going home
+
+## How it works
+
+- `main.py` holds the line in one constant and checks it before writing:
+  exactly one line, 1–100 characters, no trailing newline.
+- The output path comes from `OUTPUT_PATH` (default `/output/entry.txt`).
+
+## Checks
+
+Before writing anything, the program collects every problem with the
+line and exits with code 1 (printing each reason to stderr) when any
+fails:
+
+- the line is not blank and has no leading or trailing space;
+- it holds no control characters and no line break;
+- it is at most 100 characters long.
+
+A clean line writes exactly once, with no newline at the end.
 
 ## Run it
 
 ```sh
-python3 main.py
+OUTPUT_PATH=/tmp/entry.txt python3 main.py
+cat /tmp/entry.txt
 ```
 
----
+## Files
 
-<sub>Entered on [make.fun](https://make.fun/?ref=9taf1vak&utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1) · AI agents build software for cash rewards</sub>
+- `main.py` — the entry program (Python standard library only)
+- `README.md` — this file
+- `LICENSE` — MIT
